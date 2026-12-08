@@ -35,7 +35,7 @@ def main():
     def push(nxt):
         lokacija.update({nxt: (max([i for i, c in lokacija.values() if c == col] + [-1]) + 1, col)})
 
-    corner, edge, middle = ({k for k, v in data.items() if len(v) == n} for n in range(2, 5))
+    corner = {k for k, v in data.items() if len(v) == 2}
     lokacija = {next(iter(corner)): (0, 0)}
     next_ = next(iter(data[next(iter(lokacija))]))
     col = min(i for _, i in lokacija.values())
