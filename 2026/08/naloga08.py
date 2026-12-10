@@ -23,7 +23,7 @@ def plot(data, mapper: dict = {0: '.', 1: '#'}, default: dict = {set: 1, dict: 0
 def main():
     # Read
     data = []
-    with open('d.txt', 'r') as file:
+    with open('t.txt', 'r') as file:
         for l, ln in enumerate(file):
             ln = ln.replace('\n', '')
             data.append(ln.split(': '))
@@ -40,8 +40,41 @@ def main():
         pas = ''.join(dat[(i := data['start'] - 1): i + data['length']])
         print(f"A1: {pas}")
 
+    def cycle(seq: list) -> tuple[int, int, list] | None:
+        """
+        Find (start_index, period, pattern) for the earliest repeating cycle in seq.
+        Returns None if no repeating cycle of period >= 1 is found.
+        Requires at least 2 full repetitions of the pattern to avoid false positives.
+        """
+        n = len(seq)
+        if n < 2:
+            return None
+        # Search shortest period first, then earliest start index
+        for period in range(1, n // 2 + 1):
+            for start in range(0, n - 2 * period + 1):
+                # Must repeat at least twice to be credible
+                if seq[start : start + period] != seq[start + period : start + 2 * period]:
+                    continue
+    
+                # Verify all remaining elements match the cycle
+                if all(
+                    seq[i] == seq[start + ((i - start) % period)]
+                    for i in range(start + 2 * period, n)
+                ):
+                    pattern = seq[start : start + period]
+                    return start, period, pattern
+        return None
+
     # Part 2
     start = 100000000000000 + data['start']
+    n = 0
+    while True:
+        n += 1
+        dat.extend(dat[n-1:2*n-1][::-1])
+        if n % 1000 == 0:
+            result = cycle(dat)
+            if result:
+                break
     print(f"A2: {0}")
 
 if __name__ == '__main__':
