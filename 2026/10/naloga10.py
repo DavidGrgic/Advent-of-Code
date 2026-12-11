@@ -25,7 +25,7 @@ def main():
     data = []
     dat = {}
     x = 0
-    with open('d.txt', 'r') as file:
+    with open('t.txt', 'r') as file:
         for l, ln in enumerate(file):
             ln = ln.replace('\n', '')
             if ln == '': # Nov blok podatkov
@@ -37,6 +37,7 @@ def main():
     data += [dat]
 
     # Part 1
+    region = []
     if True:
         p1 = []
         for dat in data:
@@ -52,6 +53,9 @@ def main():
                     for x_, y_ in {(-1, 0), (1, 0), (0, -1), (0, 1)}:
                         if dat.get((xx := x + x_, yy := y + y_)) not in {'#', None}:
                             edges.add(tuple(sorted([(x, y), (xx, yy)])))
+            conn = {j for i in edges for j in i}
+            conn = {c: {p for e in edges if c in e for p in set(e) - {c}} for c in conn}
+            region.append({'r': robots, 's': shelters, 'c': conn})
             G = nx.Graph()
             G.add_edges_from(edges)
             paths = {}
@@ -66,7 +70,8 @@ def main():
         print(f"A1: {math.prod(p1)}")
 
     # Part 2
-    dat=copy.deepcopy(data)
+    for reg in region:
+        reg
     print(f"A2: {0}")
 
 if __name__ == '__main__':
